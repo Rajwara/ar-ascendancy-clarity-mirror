@@ -225,6 +225,14 @@ await box2.locator("textarea").fill("Gut."); await Promise.all([alina.waitForEve
 await a.reload(); await a.click("[data-filter=answered]");
 ok("filter answered", (await a.locator(".cmx-row:visible").count()) === 1);
 
+{
+  await alina.goto(BASE + "/studio/clients");
+  await alina.locator("a.cmx-row.is-client").first().click();
+  await alina.waitForSelector(".cmx-actions");
+  const sizes = await alina.$$eval(".cmx-actions .cmx-btn", (all) => [...new Set(all.map((b) => { const c = getComputedStyle(b); return c.fontSize + " " + c.fontWeight; }))]);
+  ok("all buttons on the client page have one text size", sizes.length === 1, sizes.join(" | "));
+  if (process.env.SHOT) await alina.screenshot({ path: process.env.SHOT });
+}
 console.log("Separation of clients");
 const tok = (p) => p.locator('input[name="csrf"]').first().inputValue();
 const post = async (p, path, form) => (await p.request.post(BASE + path, { form, headers: { Origin: BASE }, maxRedirects: 0 })).status();

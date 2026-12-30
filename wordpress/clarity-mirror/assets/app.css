@@ -47,7 +47,8 @@
 }
 
 /* in the demo these are buttons and take the surrounding font; links do the same here */
-.cmx a.cmx-btn, .cmx a.cmx-link, .cmx a.cmx-back { font: inherit; }
+:where(.cmx) a.cmx-btn, :where(.cmx) a.cmx-link, :where(.cmx) a.cmx-back { font: inherit; } /* :where keeps the smaller button sizes winning, as in the demo */
+.cmx-facts.is-row > div { align-content: start; }
 .cmx-side-end .cmx-lang { justify-self: start; }
 .cmx-topbar .cmx-lang { align-self: center; }
 .cmx-pw-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }

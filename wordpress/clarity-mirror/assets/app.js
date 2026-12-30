@@ -3,6 +3,22 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* Show password: hidden again before sending, so the browser never keeps it as ordinary text */
+  $$(".cmx-pw-show").forEach((b) => {
+    const input = document.getElementById(b.getAttribute("aria-controls"));
+    const show = b.textContent;
+    const set = (on) => {
+      input.type = on ? "text" : "password";
+      b.textContent = on ? b.dataset.hide : show;
+    };
+    input.autocapitalize = "none";
+    input.spellcheck = false;
+    b.hidden = false;
+    b.addEventListener("click", () => set(input.type === "password"));
+    input.form.addEventListener("submit", () => set(false));
+    addEventListener("pagehide", () => set(false));
+  });
+
   /* Lists: filter chips and search together */
   $$("[data-list]").forEach((list) => {
     const rows = $$("[data-state]", list);

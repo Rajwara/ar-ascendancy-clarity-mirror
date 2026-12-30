@@ -85,6 +85,12 @@ final class View {
 		}
 		return $out;
 	}
+	/** The show button stands above the field: password managers put their own icon inside it. app.js reveals it. */
+	private static function password( string $name, string $label, string $attrs ): string {
+		return '<div class="cmx-field"><span class="cmx-pw-top"><label for="pw-' . $name . '">' . e( $label ) . '</label>'
+			. '<button type="button" class="cmx-pw-show" hidden aria-controls="pw-' . $name . '" data-hide="' . e( t( 'pwHide' ) ) . '">' . e( t( 'pwShow' ) ) . '</button></span>'
+			. '<input type="password" id="pw-' . $name . '" name="' . $name . '" ' . $attrs . ' required></div>';
+	}
 	private static function intro( string $tag, string $title, string $lead = '' ): void {
 		echo '<p class="cmx-tag">' . e( $tag ) . '</p><h1 class="cmx-h1 is-login">' . e( $title ) . '</h1>' . ( $lead ? '<p class="cmx-lead">' . e( $lead ) . '</p>' : '' );
 	}
@@ -101,7 +107,7 @@ final class View {
 			}
 			echo self::open_form( 'login', [ 'role' => $role ] )
 				. '<label class="cmx-field"><span>' . e( t( 'email' ) ) . '</span><input type="email" name="email" value="' . e( $email ) . '" autocomplete="username" required></label>'
-				. '<label class="cmx-field"><span>' . e( t( 'password' ) ) . '</span><input type="password" name="password" autocomplete="current-password" required' . ( $error ? ' aria-invalid="true"' : '' ) . '></label>'
+				. self::password( 'password', t( 'password' ), 'autocomplete="current-password"' . ( $error ? ' aria-invalid="true"' : '' ) )
 				. self::err( $error )
 				. '<div class="cmx-login-actions"><button type="submit" class="cmx-btn"' . ( $locked ? ' disabled' : '' ) . '>' . e( t( 'signIn' ) ) . self::icon( 'ne', 15 ) . '</button>'
 				. '<a class="cmx-link" href="' . e( url( 'forgot' ) . '?' . http_build_query( array_filter( [ 'lang' => 'en' === Text::$lang ? 'en' : '', 'studio' => $alina ? '1' : '' ] ) ) ) . '">' . e( t( 'forgot' ) ) . '</a></div></form>'
@@ -122,7 +128,7 @@ final class View {
 			self::intro( t( 'claimTag' ), t( 'pwTitle' ), t( 'pwLead' ) );
 			echo self::open_form( 'set-password', [ 'token' => $raw ] );
 			foreach ( [ 'password' => 'password', 'repeat' => 'pwRepeat' ] as $name => $label ) {
-				echo '<label class="cmx-field"><span>' . e( t( $label ) ) . "</span><input type=\"password\" name=\"$name\" minlength=\"12\" autocomplete=\"new-password\" required></label>";
+				echo self::password( $name, t( $label ), 'minlength="12" autocomplete="new-password"' );
 			}
 			echo self::err( $error ) . '<div class="cmx-login-actions"><button type="submit" class="cmx-btn">' . e( t( 'pwSave' ) ) . self::icon( 'lock', 15 ) . '</button></div></form>';
 		} );

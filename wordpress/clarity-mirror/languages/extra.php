@@ -7,6 +7,8 @@ return [
 	'forgotTitle'   => [ 'de' => 'Passwort vergessen', 'en' => 'Forgot your password' ],
 	'forgotLead'    => [ 'de' => 'Gib deine E-Mail-Adresse ein. Du erhältst einen Link, mit dem du ein neues Passwort festlegst.', 'en' => 'Enter your email address. You receive a link to set a new password.' ],
 	'forgotSend'    => [ 'de' => 'Link senden', 'en' => 'Send link' ],
+	'pwShow'        => [ 'de' => 'Anzeigen', 'en' => 'Show' ],
+	'pwHide'        => [ 'de' => 'Verbergen', 'en' => 'Hide' ],
 	'pwTitle'       => [ 'de' => 'Dein Passwort', 'en' => 'Your password' ],
 	'pwLead'        => [ 'de' => 'Lege dein persönliches Passwort fest: mindestens 12 Zeichen, mit Buchstaben und mindestens einer Zahl oder einem Sonderzeichen.', 'en' => 'Set your personal password: at least 12 characters, with letters and at least one number or special character.' ],
 	'pwRepeat'      => [ 'de' => 'Passwort wiederholen', 'en' => 'Repeat password' ],

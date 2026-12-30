@@ -231,8 +231,12 @@ ok("filter answered", (await a.locator(".cmx-row:visible").count()) === 1);
   await alina.waitForSelector(".cmx-actions");
   const sizes = await alina.$$eval(".cmx-actions .cmx-btn", (all) => [...new Set(all.map((b) => { const c = getComputedStyle(b); return c.fontSize + " " + c.fontWeight; }))]);
   ok("all buttons on the client page have one text size", sizes.length === 1, sizes.join(" | "));
-  if (process.env.SHOT) await alina.screenshot({ path: process.env.SHOT });
+
 }
+await wp.goto(BASE + "/wp-admin/tools.php?page=clarity-mirror");
+if (process.env.SHOT) await wp.screenshot({ path: process.env.SHOT });
+ok("setup page leads to the studio and the client sign-in", (await wp.locator(`.wrap a[href="${BASE}/studio"]`).count()) === 1 && (await wp.locator(`.wrap a[href="${BASE}/login"]`).count()) === 1);
+ok("setup page shows no client", !(await wp.innerText(".wrap")).includes("helena"));
 console.log("Separation of clients");
 const tok = (p) => p.locator('input[name="csrf"]').first().inputValue();
 const post = async (p, path, form) => (await p.request.post(BASE + path, { form, headers: { Origin: BASE }, maxRedirects: 0 })).status();

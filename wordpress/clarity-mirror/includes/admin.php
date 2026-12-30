@@ -27,6 +27,17 @@ final class Admin {
 	private static function button( string $what, string $label, string $fields = '' ): string {
 		return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . wp_nonce_field( 'clarity_mirror', '_wpnonce', true, false ) . '<input type="hidden" name="action" value="clarity_mirror"><input type="hidden" name="what" value="' . $what . "\">$fields<p><button class=\"button button-primary\">" . e( $label ) . '</button></p></form>';
 	}
+	/** Clients are never created here in WordPress, so this page says where. */
+	private static function how(): void {
+		$studio = url( 'studio' );
+		$client = url( 'login' );
+		echo '<h2>Where everything happens</h2><p>Not here in WordPress, but on these two pages:</p><p><a class="button button-primary" href="' . esc_url( $studio ) . '" target="_blank" rel="noopener">Open Alina\'s studio</a> <a class="button" href="' . esc_url( $client ) . '" target="_blank" rel="noopener">Open the client sign-in</a></p>'
+			. '<ol style="max-width:720px"><li><strong>Invite a client:</strong> in the studio, <em>Neue Klientin</em> (New client). Enter name, email and programme, then send the invitation.</li>'
+			. '<li><strong>The client signs in:</strong> she opens the link in her email, sets her password and gives her consent. Later she always uses <code>' . esc_html( $client ) . '</code></li>'
+			. '<li><strong>The client writes:</strong> <em>Neue Reflexion</em> (New reflection), then <em>Senden</em> (Send).</li>'
+			. '<li><strong>Alina replies:</strong> the reflection waits in her studio under <em>Übersicht</em> (Overview). The client gets an email that a reply is there.</li></ol>'
+			. '<p>To try both sides on one computer, use two different browsers. One browser holds only one sign-in.</p>';
+	}
 	public static function page(): void {
 		echo '<div class="wrap"><h1>Clarity Mirror</h1>';
 		if ( isset( $_GET['done'] ) ) {
@@ -43,8 +54,13 @@ final class Admin {
 		} elseif ( ! $a ) {
 			echo '<h2>Create Alina\'s access</h2><p>She gets an email and sets her own password.</p>' . self::button( 'alina', 'Create and invite', '<p><label>Name <input name="name" value="Alina Rogall" required></label></p><p><label>Email <input name="email" type="email" value="office@ar-ascendancy.com" required></label></p>' );
 		} else {
+			if ( 'active' === $a->status ) {
+				self::how();
+			}
 			echo '<h2>Alina\'s access</h2>';
-			if ( 'invited' === $a->status ) {
+			if ( 'invited' !== $a->status ) {
+				echo '<p>Active: <strong>' . e( $a->email ) . '</strong></p>';
+			} else {
 				echo '<p>The last invitation went to <strong>' . e( $a->email ) . '</strong>. A new one goes to the address below, and the link in the old one stops working.</p>'
 					. self::button( 'invite', 'Send invitation again', '<p><label>Email <input name="email" type="email" size="36" value="' . e( $a->email ) . '" required></label></p>' );
 			}

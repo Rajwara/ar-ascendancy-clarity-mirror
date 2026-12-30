@@ -54,7 +54,21 @@ Clients: `/` · Alina: `/studio` · add `?lang=en` for English before signing in
 | `clarity-mirror/languages/extra.php` | Texts the demo does not have. New wording, needs approval |
 | `clarity-mirror/includes/` | Encryption, tables, sessions, emails, daily job, screens |
 | `clarity-mirror/assets/qrcode.js` | qrcode-generator 1.4.4, MIT licence |
+| `local/docker-compose.yml` | Local test installation with a mailbox that catches every email |
 | `tests/acceptance.mjs` | Acceptance test in a real browser, for a local throwaway installation only |
 
-The test needs a local WordPress at `http://localhost:8090`, an SMTP catcher that writes one JSON
-line per email, and these variables: `MAILS`, `DB` (database command line), `CRON` (path to cron.php), `WP_PASS`.
+## Try it on your own computer
+
+**With the Local app:** create a site, upload the zip under Plugins > Add New > Upload, activate it, open
+Tools > Clarity Mirror, copy the key shown there into `app/public/wp-config.php`, reload, create
+Alina's access. Emails land in Local under Tools > Mailpit. In the setup check, HTTPS, mail server, file editor
+and the daily job stay ✗ on a computer; that is expected.
+
+**With Docker:** `docker compose up -d` in `wordpress/local`, then http://localhost:8090 and the emails at
+http://localhost:8025. WordPress login: `admin` / `local-test-only`. Remove everything: `docker compose down -v`.
+
+The acceptance test runs against the Docker setup: `node wordpress/tests/acceptance.mjs` (needs Playwright).
+It deletes all accounts in that installation. Passed with WordPress 7.2 and 6.4.3, MariaDB and MySQL 8.0.
+
+If the upload is refused: the zip is 2.7 MB and some servers allow 2 MB. Raise `upload_max_filesize`, or
+copy the folder `clarity-mirror` to `wp-content/plugins/`.

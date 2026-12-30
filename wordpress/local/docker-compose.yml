@@ -1,0 +1,69 @@
+# Local test installation. Only for trying things out: the passwords and the key below are public.
+#   docker compose up -d      start      ->  http://localhost:8090  (emails: http://localhost:8025)
+#   docker compose down -v    remove everything
+name: clarity-mirror-local
+
+x-wp: &wp
+  environment: &env
+    WORDPRESS_DB_HOST: db
+    WORDPRESS_DB_USER: cm
+    WORDPRESS_DB_PASSWORD: cm
+    WORDPRESS_DB_NAME: cm
+    WORDPRESS_CONFIG_EXTRA: |
+      define( 'CLARITY_MIRROR_KEY', 'bG9jYWwtdGVzdC1rZXktb25seS0zMi1ieXRlcy1sb24=' );
+      define( 'CLARITY_MIRROR_SMTP_HOST', 'mail' );
+      define( 'CLARITY_MIRROR_SMTP_PORT', 1025 );
+      define( 'DISALLOW_FILE_EDIT', true );
+      define( 'WP_HOME', 'http://localhost:8090' );
+      define( 'WP_SITEURL', 'http://localhost:8090' );
+  volumes: &vol
+    - site:/var/www/html
+    - ../clarity-mirror:/var/www/html/wp-content/plugins/clarity-mirror:ro
+
+services:
+  db:
+    image: mariadb:11.4
+    environment: { MARIADB_DATABASE: cm, MARIADB_USER: cm, MARIADB_PASSWORD: cm, MARIADB_RANDOM_ROOT_PASSWORD: "1" }
+    volumes: [ "db:/var/lib/mysql" ]
+    healthcheck:
+      test: [ "CMD", "healthcheck.sh", "--connect", "--innodb_initialized" ]
+      interval: 3s
+      retries: 40
+
+  mail:
+    image: axllent/mailpit:v1.27
+    ports: [ "127.0.0.1:8025:8025" ]
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    <<: *wp
+    depends_on: { db: { condition: service_healthy } }
+    ports: [ "127.0.0.1:8090:80" ]
+    healthcheck:
+      test: [ "CMD-SHELL", "test -f /var/www/html/wp-config.php && curl -s -o /dev/null http://localhost/wp-includes/version.php" ]
+      interval: 3s
+      retries: 60
+
+  # Runs once: installs WordPress, activates the plugin, sends Alina's invitation
+  setup:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    <<: *wp
+    depends_on: { wordpress: { condition: service_healthy }, mail: { condition: service_started } }
+    entrypoint: [ "sh", "-ec" ]
+    command:
+      - |
+        wp core is-installed || wp core install --url=http://localhost:8090 --title="Clarity Mirror" --admin_user=admin --admin_password=local-test-only --admin_email=admin@example.com --skip-email
+        wp plugin delete akismet hello || true
+        wp plugin activate clarity-mirror
+        wp eval 'if ( ! ClarityMirror\Accounts::alina() ) { $$id = ClarityMirror\Accounts::create( [ "role" => "alina", "email" => "office@ar-ascendancy.com", "name" => "Alina Rogall" ] ); echo ClarityMirror\Mail::invite( ClarityMirror\Accounts::find( $$id ) ) ? "Invitation sent, see http://localhost:8025\n" : "Email failed\n"; }'
+
+  # The daily job, on request:  docker compose run --rm job
+  job:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    <<: *wp
+    profiles: [ job ]
+    entrypoint: [ "php", "/var/www/html/wp-content/plugins/clarity-mirror/cron.php" ]
+
+volumes: { db: {}, site: {} }

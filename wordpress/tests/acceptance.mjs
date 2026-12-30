@@ -1,18 +1,34 @@
 /* Acceptance test (handover, section 11) against a LOCAL throwaway WordPress. It creates and deletes
-   accounts, so it refuses any other host. See wordpress/README.md for the setup it expects. */
+   accounts, so it refuses any other host. Default: the Docker setup in wordpress/local.
+   MAILS is a Mailpit address or a file with one JSON line per email. */
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { createHmac } from "node:crypto";
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
-const { BASE = "http://localhost:8090", MAILS, DB, CRON, SHOTS, WP_USER = "admin", WP_PASS } = process.env;
+const COMPOSE = `docker compose -f ${new URL("../local/docker-compose.yml", import.meta.url).pathname}`;
+const {
+  BASE = "http://localhost:8090", MAILS = "http://localhost:8025", SHOTS, WP_USER = "admin", WP_PASS = "local-test-only",
+  DB = `${COMPOSE} exec -T db mariadb -ucm -pcm cm`,
+  CRON = `${COMPOSE} exec -T -u www-data wordpress php /var/www/html/wp-content/plugins/clarity-mirror/cron.php`,
+} = process.env;
 if (!/^http:\/\/localhost:/.test(BASE)) throw new Error("local test installation only");
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const [dbCmd, ...dbArgs] = DB.split(" ");
 const sql = (q) => execFileSync(dbCmd, [...dbArgs, "-Ne", q], { encoding: "utf8" }).trim();
-const cron = () => execFileSync("php", [CRON], { encoding: "utf8" }).trim();
-const mails = () => (existsSync(MAILS) ? readFileSync(MAILS, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
+const cron = () => execFileSync(CRON.split(" ")[0], CRON.split(" ").slice(1), { encoding: "utf8" }).trim();
+const http = (path, ...o) => execFileSync("curl", ["-sf", "--noproxy", "*", ...o, MAILS + path], { encoding: "utf8", maxBuffer: 1e8 });
+const seen = new Map();
+const pit = () =>
+  JSON.parse(http("/api/v1/messages?limit=500")).messages.reverse().map(({ ID }) => {
+    if (!seen.has(ID)) {
+      const m = JSON.parse(http(`/api/v1/message/${ID}`));
+      seen.set(ID, { to: m.To[0].Address, from: m.From.Address, subject: m.Subject, text: m.Text, html: m.HTML });
+    }
+    return seen.get(ID);
+  });
+const mails = () => MAILS.startsWith("http") ? pit() : (existsSync(MAILS) ? readFileSync(MAILS, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
 const lastMail = (to) => mails().filter((m) => m.to.includes(to)).at(-1);
 const link = (m) => m.text.match(/https?:\S+token=\S+/)[0];
 const day = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
@@ -28,7 +44,7 @@ let bad = 0;
 const ok = (name, cond, info = "") => { if (!cond) bad++; console.log(cond ? "  ok  " : " FAIL ", name, cond ? "" : info); };
 
 sql("DELETE FROM wp_cm_accounts; DELETE FROM wp_cm_reflections; DELETE FROM wp_cm_messages; DELETE FROM wp_cm_settings; DELETE FROM wp_cm_audit; DELETE FROM wp_cm_sessions; DELETE FROM wp_cm_links; DELETE FROM wp_cm_throttle");
-writeFileSync(MAILS, "");
+MAILS.startsWith("http") ? http("/api/v1/messages", "-X", "DELETE") : writeFileSync(MAILS, "");
 const browser = await chromium.launch();
 const errors = [];
 const visitor = async (opts = {}) => {
@@ -216,7 +232,7 @@ ok("signed out: nothing", (await (await browser.newContext()).request.get(`${BAS
 sql(`UPDATE wp_cm_messages SET client_id=${idB}, reflection_id=${ridB} WHERE reflection_id=${ridA} AND sender='a'`);
 ok("a row moved to another client stays unreadable", await b.request.get(`${BASE}/reflections/${ridB}`).then(async (r) => { const s = await r.text(); return s.includes("[This text cannot be read") && !s.includes("Zeder") && s.includes("Magnolia"); }));
 sql(`UPDATE wp_cm_messages SET client_id=${idA}, reflection_id=${ridA} WHERE reflection_id=${ridB} AND sender='a'`);
-const dump = execFileSync(dbCmd.replace(/mariadb$/, "mariadb-dump"), dbArgs, { encoding: "utf8", maxBuffer: 1e8 });
+const dump = execFileSync(...((c) => [c[0], c.slice(1)])(DB.split(" ").map((w) => w.replace(/^mariadb$/, "mariadb-dump").replace(/^mysql$/, "mysqldump"))), { encoding: "utf8", maxBuffer: 1e8 });
 ok("database dump holds no readable text", !/Lavendel|Magnolia|Zeder|Gedanke/.test(dump) && dump.includes("s1:") && !dump.includes(secret));
 
 console.log("K1 lock, password reset, sessions");

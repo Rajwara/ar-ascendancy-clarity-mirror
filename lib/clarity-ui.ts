@@ -1,4 +1,4 @@
-/* ─── Clarity Mirror demo, 27 Dec 2026: interface texts for versions 1 and 2 ──────────────────
+/* ─── Clarity Mirror demo, 27 Dec 2026: interface texts ─────────────────────────────────────
    Wording follows Alina's own texts on the offers page (protected space, structured long-term
    self-reflection, between our calls, 48 h response time, Priority Support Slot via WhatsApp
    Business). Her rules: no long dashes (use "-" or words), "Clarity - Decision - Ascent" with
@@ -8,7 +8,6 @@ import type { Lang } from "./clarity-demo";
 
 const de = {
   demoNote: "Demo mit erfundenen Beispieldaten. Nichts wird gespeichert oder gesendet.",
-  version: (n: number) => `Version ${n}`,
   viewClient: "Ansicht Klientin",
   viewAlina: "Ansicht Alina",
   product: "Clarity Mirror",
@@ -272,7 +271,6 @@ type Strings = { [K in keyof typeof de]: (typeof de)[K] extends (...a: infer A) 
 
 const en: Strings = {
   demoNote: "Demo with invented sample data. Nothing is saved or sent.",
-  version: (n) => `Version ${n}`,
   viewClient: "Client view",
   viewAlina: "Alina's view",
   product: "Clarity Mirror",

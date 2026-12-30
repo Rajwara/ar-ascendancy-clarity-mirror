@@ -1,12 +1,10 @@
 "use client";
 
-/* ─── Clarity Mirror demo, versions 1 and 2 (27 Dec 2026) ──────────────────────────────────────
+/* ─── Clarity Mirror demo (27 Dec 2026) ───────────────────────────────────────────────────────
    One clickable demo for the call with Alina on 28 Dec, held in memory only: no login, no
-   database, no email. Same data, texts and behaviour in both versions; only the layout differs.
-     Version 1 "calm":  labelled sidebar, a welcome card with Alina's photo beside the text (never
+   database, no email.
+   Layout (version 1, approved): labelled sidebar, a welcome card with Alina's photo beside the text (never
                         over it), round quick actions, a list and a reading pane.
-     Version 2 "clear": a framed workspace with a welcome column, tabs on top, a row of cards with
-                        the one that needs attention in dark brown, a weekly rhythm and a timeline.
    Her brand only: cream, brown, gold; burgundy just for "Her Ascendancy" and hover. Bodoni Moda for
    headings, Caviar Dreams for labels, Manrope for text, Pinyon Script for "Her Ascendancy" and her
    signature (as on the live site). No text or layer is placed on her photos.
@@ -21,7 +19,6 @@ type Stage = "login" | "consent" | "welcome" | "two" | "app";
 type Role = "client" | "alina";
 type CView = "home" | "reflections" | "guide";
 type AView = "home" | "clients" | "new" | "settings";
-type Version = 1 | 2;
 
 const V = 9;
 const PHOTO = {
@@ -187,7 +184,7 @@ function Composer({ id, placeholder, label, hint, onSend }: { id: string; placeh
 
 /* ══════════════════════════════════════════════════════════════════════════════════════════════ */
 
-export default function ClarityMirror({ version }: { version: Version }) {
+export default function ClarityMirror() {
   const [lang, setLang] = useState<Lang>("de");
   const [stage, setStage] = useState<Stage>("login");
   const [role, setRole] = useState<Role>("client");
@@ -461,7 +458,7 @@ export default function ClarityMirror({ version }: { version: Version }) {
     </section>
   );
 
-  /* ── Version 2: rhythm and timeline ── */
+  /* ── Weekly rhythm ── */
   const Rhythm = ({ forAlina }: { forAlina: boolean }) => {
     const weeksFor = (c: Client, from: string, n: number) =>
       Array.from({ length: n }, (_, w) => {
@@ -530,99 +527,6 @@ export default function ClarityMirror({ version }: { version: Version }) {
     );
   };
 
-  const Timeline = ({ forAlina }: { forAlina: boolean }) => {
-    if (!forAlina) {
-      const del = addDays(me.end, deleteAfter);
-      const span = daysBetween(me.start, del);
-      const at = (d: string) => `${(daysBetween(me.start, d) / span) * 100}%`;
-      const marks: [string, string, string][] = [
-        [t.tlStart, me.start, "start"],
-        [t.tlToday, DEMO_TODAY, "today"],
-        [t.tlEnd, me.end, "end"],
-        [t.tlDelete, del, "del"],
-      ];
-      return (
-        <section className="cmx-panel">
-          <header className="cmx-panel-head">
-            <div>
-              <h2 className="cmx-h2">{t.timelineTitle}</h2>
-              <p className="cmx-quiet">
-                {me.programme} · {t.daysLeft(meLeft)}
-              </p>
-            </div>
-          </header>
-          <div className="cmx-tl">
-            <div className="cmx-tl-track">
-              <span className="cmx-tl-fill" style={{ width: at(DEMO_TODAY) }} />
-              <span className="cmx-tl-after" style={{ left: at(me.end) }} />
-              {marks.map(([l, d, k]) => (
-                <span key={k} className={`cmx-tl-mark is-${k}`} style={{ left: at(d) }} />
-              ))}
-            </div>
-            <ol className="cmx-tl-list">
-              {marks.map(([l, d, k]) => (
-                <li key={k} className={`is-${k}`}>
-                  <span className={`cmx-tl-key is-${k}`} />
-                  <span className="cmx-quiet">{l}</span>
-                  <strong>{fmt.mid(d)}</strong>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      );
-    }
-    const span = 45;
-    const items = [
-      ...active.map((c) => ({ id: c.id, name: c.name, d: c.end, kind: "end" as const })),
-      ...clients.filter((c) => c.status === "ended").map((c) => ({ id: c.id, name: c.name, d: addDays(c.end, deleteAfter), kind: "del" as const })),
-    ]
-      .filter((x) => daysBetween(DEMO_TODAY, x.d) >= 0 && daysBetween(DEMO_TODAY, x.d) <= span)
-      .sort((a, b) => a.d.localeCompare(b.d));
-    const ticks = [0, 14, 28, 42].map((n) => addDays(DEMO_TODAY, n));
-    const at = (d: string) => Math.min(100, (daysBetween(DEMO_TODAY, d) / span) * 100);
-    return (
-      <section className="cmx-panel">
-        <header className="cmx-panel-head">
-          <div>
-            <h2 className="cmx-h2">{t.timelineTitleA}</h2>
-            <p className="cmx-quiet">
-              {fmt.mid(DEMO_TODAY)} {lang === "de" ? "bis" : "to"} {fmt.mid(addDays(DEMO_TODAY, span))}
-            </p>
-          </div>
-        </header>
-        <div className="cmx-sched">
-          <div className="cmx-sched-axis">
-            {ticks.map((d) => (
-              <span key={d} style={{ left: `${at(d)}%` }}>
-                {fmt.short(d).replace(".", "")}
-              </span>
-            ))}
-          </div>
-          <div className="cmx-sched-rows">
-            {ticks.map((d) => (
-              <span key={d} className="cmx-sched-line" style={{ left: `${at(d)}%` }} />
-            ))}
-            {items.length === 0 && <p className="cmx-quiet">{t.nobody}</p>}
-            {items.map((x) => (
-              <div key={x.id + x.kind} className="cmx-sched-row">
-                <button
-                  type="button"
-                  className={`cmx-sched-item is-${x.kind}${x.kind === "end" && daysBetween(DEMO_TODAY, x.d) <= 30 ? " is-soon" : ""}`}
-                  style={{ left: `min(${at(x.d)}%, calc(100% - 11rem))` }}
-                  onClick={() => goA("clients", x.id)}
-                >
-                  <strong>{x.name}</strong>
-                  <span>{x.kind === "end" ? t.tlEnds(fmt.mid(x.d)) : t.tlDeletes(fmt.mid(x.d))}</span>
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  };
-
   /* Emails to one client: what is sent when, and exactly what it says (never the reflection text) */
   const Mails = ({ c }: { c: Client }) => {
     const first = firstName(c.name);
@@ -684,136 +588,76 @@ export default function ClarityMirror({ version }: { version: Version }) {
 
   const ClientHome = () => {
     const replyMsg = unreadReply ? unreadReply.msgs[unreadReply.msgs.length - 1] : undefined;
-    if (version === 1)
-      return (
-        <div className="cmx-page">
-          <header className="cmx-hello">
-            <p className="cmx-quiet">{t.todayIs(fmt.day(DEMO_TODAY))}</p>
-            <h1 className="cmx-h1">{t.hello(firstName(me.name))}</h1>
-          </header>
-          <section className="cmx-hero">
-            <div className="cmx-hero-text">
-              <p className="cmx-kicker">{replyMsg ? t.heroNewReply : t.heroQuiet}</p>
-              {replyMsg && unreadReply ? (
-                <>
-                  <blockquote className="cmx-hero-quote">{excerpt(tx(replyMsg.text), 150)}</blockquote>
-                  <p className="cmx-quiet">{t.heroFrom(fmt.mid(unreadReply.date))}</p>
-                  <button type="button" className="cmx-btn" onClick={() => goC("reflections", unreadReply.id)}>
-                    {t.heroRead}
-                    <Icon name="ne" size={15} />
-                  </button>
-                </>
-              ) : (
-                <>
-                  <p className="cmx-hero-quote">{t.heroQuietLead}</p>
-                  <button type="button" className="cmx-btn" onClick={() => goC("reflections", "new")}>
-                    {t.heroWrite}
-                    <Icon name="ne" size={15} />
-                  </button>
-                </>
-              )}
-            </div>
-            <figure className="cmx-hero-photo">
-              <Image src={PHOTO.hero} alt="Alina Rogall" width={900} height={1100} unoptimized className="is-client" />
-            </figure>
-          </section>
-          <nav className="cmx-quick" aria-label={t.menu}>
-            {(
-              [
-                ["pen", t.qaNew, () => goC("reflections", "new")],
-                ["mirror", t.qaHistory, () => goC("reflections")],
-                ["book", t.qaGuide, () => goC("guide")],
-                ["download", t.qaPdf, () => printHistory(me.id)],
-              ] as [IconName, string, () => void][]
-            ).map(([i, l, fn]) => (
-              <button key={l} type="button" onClick={fn}>
-                <span>
-                  <Icon name={i} size={20} />
-                </span>
-                {l}
-              </button>
-            ))}
-          </nav>
-          <div className="cmx-cols">
-            <section className="cmx-card">
-              <header className="cmx-card-head">
-                <h2 className="cmx-h3">
-                  <Icon name="mirror" />
-                  {t.recentTitle}
-                </h2>
-                <button type="button" className="cmx-link" onClick={() => goC("reflections")}>
-                  {t.seeAll}
-                </button>
-              </header>
-              <div className="cmx-rows">
-                {myEntries.slice(0, 3).map((e) => (
-                  <EntryRow key={e.id} e={e} current={false} />
-                ))}
-              </div>
-            </section>
-            <div className="cmx-stack">
-              <AccessCard />
-              <OwnCard />
-            </div>
-          </div>
-        </div>
-      );
-    /* Version 2 */
-    const shown = myEntries.filter((e) => filter === "all" || (filter === "open" ? isOpen(e) : !isOpen(e))).slice(0, 3);
-    const highlight = shown.find(isOpen)?.id ?? shown[0]?.id;
     return (
       <div className="cmx-page">
-        <header className="cmx-phone-hello">
-          <p>
-            {t.welcomeBack} <em>{firstName(me.name)}</em>
-          </p>
-          <span className="cmx-quiet">{fmt.long(DEMO_TODAY)}</span>
+        <header className="cmx-hello">
+          <p className="cmx-quiet">{t.todayIs(fmt.day(DEMO_TODAY))}</p>
+          <h1 className="cmx-h1">{t.hello(firstName(me.name))}</h1>
         </header>
-        <section className="cmx-panel is-lead">
-          <header className="cmx-panel-head">
-            <h1 className="cmx-h2 is-lg">{t.reflectionsTitle}</h1>
-            <div className="cmx-head-tools">
-              <Chips
-                items={[
-                  ["all", t.fAll],
-                  ["open", t.fOpen],
-                  ["answered", t.fAnswered],
-                ]}
-              />
-              <button type="button" className="cmx-btn is-soft" onClick={() => goC("reflections", "new")}>
-                <Icon name="plus" size={15} />
-                {t.navNew}
-              </button>
-            </div>
-          </header>
-          <div className="cmx-cards">
-            {shown.map((e) => {
-              const firstC = e.msgs.find((m) => m.from === "c") ?? e.msgs[0];
-              return (
-                <button key={e.id} type="button" className={`cmx-tile ${e.id === highlight ? "is-dark" : ""}`} onClick={() => goC("reflections", e.id)}>
-                  <span className="cmx-tile-top">
-                    <span className="cmx-date">
-                      <Icon name="cal" size={14} />
-                      {fmt.long(e.date)}
-                    </span>
-                    <span className="cmx-round">
-                      <Icon name="ne" size={14} />
-                    </span>
-                  </span>
-                  <span className="cmx-tile-text">{excerpt(tx(firstC.text), 90)}</span>
-                  <span className="cmx-tile-pills">
-                    <Pill tone={isOpen(e) ? "gold" : "line"}>{isOpen(e) ? t.stOpen : t.stAnswered}</Pill>
-                    <Pill tone="soft">{t.msgCount(e.msgs.length)}</Pill>
-                  </span>
+        <section className="cmx-hero">
+          <div className="cmx-hero-text">
+            <p className="cmx-kicker">{replyMsg ? t.heroNewReply : t.heroQuiet}</p>
+            {replyMsg && unreadReply ? (
+              <>
+                <blockquote className="cmx-hero-quote">{excerpt(tx(replyMsg.text), 150)}</blockquote>
+                <p className="cmx-quiet">{t.heroFrom(fmt.mid(unreadReply.date))}</p>
+                <button type="button" className="cmx-btn" onClick={() => goC("reflections", unreadReply.id)}>
+                  {t.heroRead}
+                  <Icon name="ne" size={15} />
                 </button>
-              );
-            })}
-            {shown.length === 0 && <p className="cmx-quiet">{t.noResults}</p>}
+              </>
+            ) : (
+              <>
+                <p className="cmx-hero-quote">{t.heroQuietLead}</p>
+                <button type="button" className="cmx-btn" onClick={() => goC("reflections", "new")}>
+                  {t.heroWrite}
+                  <Icon name="ne" size={15} />
+                </button>
+              </>
+            )}
           </div>
+          <figure className="cmx-hero-photo">
+            <Image src={PHOTO.hero} alt="Alina Rogall" width={900} height={1100} unoptimized className="is-client" />
+          </figure>
         </section>
-        <div className="cmx-cols is-even">
-          <Rhythm forAlina={false} />
-          <Timeline forAlina={false} />
+        <nav className="cmx-quick" aria-label={t.menu}>
+          {(
+            [
+              ["pen", t.qaNew, () => goC("reflections", "new")],
+              ["mirror", t.qaHistory, () => goC("reflections")],
+              ["book", t.qaGuide, () => goC("guide")],
+              ["download", t.qaPdf, () => printHistory(me.id)],
+            ] as [IconName, string, () => void][]
+          ).map(([i, l, fn]) => (
+            <button key={l} type="button" onClick={fn}>
+              <span>
+                <Icon name={i} size={20} />
+              </span>
+              {l}
+            </button>
+          ))}
+        </nav>
+        <div className="cmx-cols">
+          <section className="cmx-card">
+            <header className="cmx-card-head">
+              <h2 className="cmx-h3">
+                <Icon name="mirror" />
+                {t.recentTitle}
+              </h2>
+              <button type="button" className="cmx-link" onClick={() => goC("reflections")}>
+                {t.seeAll}
+              </button>
+            </header>
+            <div className="cmx-rows">
+              {myEntries.slice(0, 3).map((e) => (
+                <EntryRow key={e.id} e={e} current={false} />
+              ))}
+            </div>
+          </section>
+          <div className="cmx-stack">
+            <AccessCard />
+            <OwnCard />
+          </div>
         </div>
       </div>
     );
@@ -951,7 +795,7 @@ export default function ClarityMirror({ version }: { version: Version }) {
 
   /* ════ screens: Alina ════ */
 
-  /* Running programmes: one card per client, those waiting for a reply first (both versions) */
+  /* Running programmes: one card per client, those waiting for a reply first */
   const Ongoing = (Title: "h1" | "h2") => {
     const pool = active
       .filter((c) => filter === "all" || (filter === "waiting" ? waiting(c) : !waiting(c)))
@@ -1007,126 +851,109 @@ export default function ClarityMirror({ version }: { version: Version }) {
   const AlinaHome = () => {
     const first = waitingList[0];
     const firstE = first ? [...first.entries].reverse().find(isOpen) : undefined;
-    if (version === 1)
-      return (
-        <div className="cmx-page">
-          <header className="cmx-hello">
-            <p className="cmx-quiet">{t.todayIs(fmt.day(DEMO_TODAY))}</p>
-            <h1 className="cmx-h1">{t.helloAlina}</h1>
-          </header>
-          <section className="cmx-hero">
-            <div className="cmx-hero-text">
-              <p className="cmx-kicker">{first ? t.heroWaitingKicker : t.heroAllDone}</p>
-              {first && firstE ? (
-                <>
-                  <h2 className="cmx-hero-title">{t.heroWaiting(waitingList.length)}</h2>
-                  <p className="cmx-hero-sub">
-                    <strong>{first.name}</strong> · {first.programme} · {fmt.mid(lastDate(firstE))}
-                  </p>
-                  <blockquote className="cmx-hero-quote is-small">{excerpt(tx(firstE.msgs[firstE.msgs.length - 1].text), 140)}</blockquote>
-                  <button type="button" className="cmx-btn" onClick={() => goA("clients", first.id)}>
-                    {t.heroAnswer}
-                    <Icon name="ne" size={15} />
-                  </button>
-                </>
-              ) : (
-                <p className="cmx-hero-quote">{t.heroAllDoneLead}</p>
-              )}
-            </div>
-            <figure className="cmx-hero-photo">
-              <Image src={PHOTO.studio} alt="Alina Rogall" width={900} height={1100} unoptimized />
-            </figure>
-          </section>
-          <nav className="cmx-quick" aria-label={t.menu}>
-            {(
-              [
-                ["pen", t.qaAnswer, () => goA("clients", first?.id ?? null)],
-                ["users", t.qaClients, () => goA("clients")],
-                ["invite", t.qaInvite, () => goA("new")],
-                ["gear", t.qaSettings, () => goA("settings")],
-              ] as [IconName, string, () => void][]
-            ).map(([i, l, fn]) => (
-              <button key={l} type="button" onClick={fn}>
-                <span>
-                  <Icon name={i} size={20} />
-                </span>
-                {l}
-              </button>
-            ))}
-          </nav>
-          <div className="cmx-cols">
-            <div className="cmx-stack">
-              {/* Running programmes with filters, as in version 2 (her choice of 30 Dec, replaces the "waiting" cards) */}
-              {Ongoing("h2")}
-              <Rhythm forAlina />
-            </div>
-            <div className="cmx-stack">
-              <section className="cmx-card">
-                <div className="cmx-stats">
-                  <p>
-                    <strong className="cmx-num">{waitingList.length}</strong>
-                    {t.statWaiting}
-                  </p>
-                  <p>
-                    <strong className="cmx-num">{active.length}</strong>
-                    {t.statActive}
-                  </p>
-                  <p>
-                    <strong className="cmx-num">{endingSoon.length}</strong>
-                    {t.statEnding}
-                  </p>
-                </div>
-              </section>
-              <section className="cmx-card">
-                <h2 className="cmx-h3">
-                  <Icon name="clock" />
-                  {t.endingTitle}
-                </h2>
-                <ul className="cmx-mini">
-                  {endingSoon.map((c) => (
+    return (
+      <div className="cmx-page">
+        <header className="cmx-hello">
+          <p className="cmx-quiet">{t.todayIs(fmt.day(DEMO_TODAY))}</p>
+          <h1 className="cmx-h1">{t.helloAlina}</h1>
+        </header>
+        <section className="cmx-hero">
+          <div className="cmx-hero-text">
+            <p className="cmx-kicker">{first ? t.heroWaitingKicker : t.heroAllDone}</p>
+            {first && firstE ? (
+              <>
+                <h2 className="cmx-hero-title">{t.heroWaiting(waitingList.length)}</h2>
+                <p className="cmx-hero-sub">
+                  <strong>{first.name}</strong> · {first.programme} · {fmt.mid(lastDate(firstE))}
+                </p>
+                <blockquote className="cmx-hero-quote is-small">{excerpt(tx(firstE.msgs[firstE.msgs.length - 1].text), 140)}</blockquote>
+                <button type="button" className="cmx-btn" onClick={() => goA("clients", first.id)}>
+                  {t.heroAnswer}
+                  <Icon name="ne" size={15} />
+                </button>
+              </>
+            ) : (
+              <p className="cmx-hero-quote">{t.heroAllDoneLead}</p>
+            )}
+          </div>
+          <figure className="cmx-hero-photo">
+            <Image src={PHOTO.studio} alt="Alina Rogall" width={900} height={1100} unoptimized />
+          </figure>
+        </section>
+        <nav className="cmx-quick" aria-label={t.menu}>
+          {(
+            [
+              ["pen", t.qaAnswer, () => goA("clients", first?.id ?? null)],
+              ["users", t.qaClients, () => goA("clients")],
+              ["invite", t.qaInvite, () => goA("new")],
+              ["gear", t.qaSettings, () => goA("settings")],
+            ] as [IconName, string, () => void][]
+          ).map(([i, l, fn]) => (
+            <button key={l} type="button" onClick={fn}>
+              <span>
+                <Icon name={i} size={20} />
+              </span>
+              {l}
+            </button>
+          ))}
+        </nav>
+        <div className="cmx-cols">
+          <div className="cmx-stack">
+            {/* Running programmes with filters (her choice of 30 Dec, replaces the "waiting" cards) */}
+            {Ongoing("h2")}
+            <Rhythm forAlina />
+          </div>
+          <div className="cmx-stack">
+            <section className="cmx-card">
+              <div className="cmx-stats">
+                <p>
+                  <strong className="cmx-num">{waitingList.length}</strong>
+                  {t.statWaiting}
+                </p>
+                <p>
+                  <strong className="cmx-num">{active.length}</strong>
+                  {t.statActive}
+                </p>
+                <p>
+                  <strong className="cmx-num">{endingSoon.length}</strong>
+                  {t.statEnding}
+                </p>
+              </div>
+            </section>
+            <section className="cmx-card">
+              <h2 className="cmx-h3">
+                <Icon name="clock" />
+                {t.endingTitle}
+              </h2>
+              <ul className="cmx-mini">
+                {endingSoon.map((c) => (
+                  <li key={c.id}>
+                    <button type="button" onClick={() => goA("clients", c.id)}>
+                      <span>
+                        <strong>{c.name}</strong>
+                        <span className="cmx-quiet">{fmt.long(c.end)}</span>
+                      </span>
+                      <Pill tone="gold">{t.daysLeft(daysBetween(DEMO_TODAY, c.end))}</Pill>
+                    </button>
+                  </li>
+                ))}
+                {clients
+                  .filter((c) => c.status === "ended")
+                  .map((c) => (
                     <li key={c.id}>
                       <button type="button" onClick={() => goA("clients", c.id)}>
                         <span>
                           <strong>{c.name}</strong>
-                          <span className="cmx-quiet">{fmt.long(c.end)}</span>
+                          <span className="cmx-quiet">{t.deletionOn(fmt.long(addDays(c.end, deleteAfter)))}</span>
                         </span>
-                        <Pill tone="gold">{t.daysLeft(daysBetween(DEMO_TODAY, c.end))}</Pill>
+                        <Pill tone="muted">{t.stEnded}</Pill>
                       </button>
                     </li>
                   ))}
-                  {clients
-                    .filter((c) => c.status === "ended")
-                    .map((c) => (
-                      <li key={c.id}>
-                        <button type="button" onClick={() => goA("clients", c.id)}>
-                          <span>
-                            <strong>{c.name}</strong>
-                            <span className="cmx-quiet">{t.deletionOn(fmt.long(addDays(c.end, deleteAfter)))}</span>
-                          </span>
-                          <Pill tone="muted">{t.stEnded}</Pill>
-                        </button>
-                      </li>
-                    ))}
-                  {endingSoon.length === 0 && <li className="cmx-quiet">{t.nobody}</li>}
-                </ul>
-              </section>
-            </div>
+                {endingSoon.length === 0 && <li className="cmx-quiet">{t.nobody}</li>}
+              </ul>
+            </section>
           </div>
-        </div>
-      );
-    /* Version 2 */
-    return (
-      <div className="cmx-page">
-        <header className="cmx-phone-hello">
-          <p>
-            {t.welcomeBack} <em>Alina</em>
-          </p>
-          <span className="cmx-quiet">{fmt.long(DEMO_TODAY)}</span>
-        </header>
-        {Ongoing("h1")}
-        <div className="cmx-cols is-even">
-          <Rhythm forAlina />
-          <Timeline forAlina />
         </div>
       </div>
     );
@@ -1492,18 +1319,10 @@ export default function ClarityMirror({ version }: { version: Version }) {
 
   /* ════ render ════ */
   return (
-    <div className={`cmx v${version} notranslate`} lang={lang} translate="no">
+    <div className="cmx v1 notranslate" lang={lang} translate="no">
       <div className="cmx-demo" role="note">
         <span>{t.demoNote}</span>
         <div className="cmx-demo-tools">
-          <div className="cmx-seg" role="group" aria-label="Version">
-            <a href="/clarity-mirror" aria-current={version === 1 ? "page" : undefined}>
-              {t.version(1)}
-            </a>
-            <a href="/clarity-mirror/v2" aria-current={version === 2 ? "page" : undefined}>
-              {t.version(2)}
-            </a>
-          </div>
           <div className="cmx-seg" role="group" aria-label="View">
             <button type="button" aria-pressed={role === "client"} onClick={() => goC(cView)}>
               {t.viewClient}
@@ -1836,13 +1655,6 @@ export default function ClarityMirror({ version }: { version: Version }) {
                 <span>{role === "client" ? me.programme : "Studio"}</span>
               </span>
             </div>
-            {version === 2 && (
-              <div className="cmx-side-hello">
-                <p>{t.welcomeBack}</p>
-                <p className="is-name">{role === "client" ? firstName(me.name) : "Alina"}</p>
-                <p className="cmx-quiet">{fmt.long(DEMO_TODAY)}</p>
-              </div>
-            )}
             <nav className="cmx-nav" aria-label={t.menu}>
               {nav.map((n) => (
                 <button key={n.key} type="button" aria-current={n.current ? "page" : undefined} onClick={n.go}>
@@ -1851,24 +1663,6 @@ export default function ClarityMirror({ version }: { version: Version }) {
                 </button>
               ))}
             </nav>
-            {version === 2 &&
-              (role === "client" ? (
-                <section className="cmx-side-tile">
-                  <p className="cmx-h3">{t.ownTitle}</p>
-                  <p>{t.ownLead}</p>
-                  <button type="button" className="cmx-btn is-light" onClick={() => printHistory(me.id)}>
-                    {t.download}
-                  </button>
-                </section>
-              ) : (
-                <section className="cmx-side-tile">
-                  <p className="cmx-h3">{t.inviteTile}</p>
-                  <p>{t.inviteTileLead}</p>
-                  <button type="button" className="cmx-btn is-light" onClick={() => goA("new")}>
-                    {t.navNewClient}
-                  </button>
-                </section>
-              ))}
             <div className="cmx-me">
               {role === "client" ? <Avatar c={me} size="sm" /> : <Avatar size="sm" />}
               <span>
@@ -1890,17 +1684,6 @@ export default function ClarityMirror({ version }: { version: Version }) {
                   <span>{role === "client" ? me.programme : "Studio"}</span>
                 </span>
               </div>
-              {version === 2 && (
-                <nav className="cmx-tabs" aria-label={t.menu}>
-                  {nav
-                    .filter((n) => n.key !== "new")
-                    .map((n) => (
-                      <button key={n.key} type="button" aria-current={n.current ? "page" : undefined} onClick={n.go}>
-                        {n.label}
-                      </button>
-                    ))}
-                </nav>
-              )}
               <div className="cmx-topbar-end">
                 {role === "client" ? <Avatar c={me} size="sm" /> : <Avatar size="sm" />}
                 <button type="button" className="cmx-iconbtn" aria-label={t.signOut} title={t.signOut} onClick={signOut}>

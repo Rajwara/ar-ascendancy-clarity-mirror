@@ -26,8 +26,8 @@ Build for production: `npm run build`, then `npm start`.
 | Path | What |
 | --- | --- |
 | `/` | Redirects to `/clarity-mirror` |
-| `/clarity-mirror` | Version 1 "calm" (sidebar, welcome card, list and reading pane) |
-| `/clarity-mirror/v2` | Version 2 "clear" (tabs, cards, weekly rhythm, timeline) |
+| `/clarity-mirror` | The demo in the approved design, formerly "Version 1" (sidebar, welcome card, list and reading pane) |
+| `/clarity-mirror/v2` | Redirects to `/clarity-mirror` (Version 2 was removed) |
 
 Add `?lang=en` for English; the demo also has its own DE | EN switch.
 Demo password `clarity-demo`, Alina's two-step code `482913` (both pre-filled).
@@ -54,6 +54,7 @@ Demo password `clarity-demo`, Alina's two-step code `482913` (both pre-filled).
   (`https://ar-ascendancy.com/datenschutz/` and `/en/privacy-policy/`), because the privacy pages
   are no longer in this project.
 - Page title of the root layout changed to "Clarity Mirror | A.R. ASCENDANCY".
+- Removed Version 2 after Version 1 was approved.
 - `noindex` and `no-referrer` headers kept.
 
 Screens were compared with the original project at 1440 px and 390 px: identical.

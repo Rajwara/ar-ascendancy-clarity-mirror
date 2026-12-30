@@ -7,6 +7,8 @@ Clarity Mirror and what it uses are kept; the website pages are removed. Nothing
 The demo runs in the browser only: invented sample clients, no login backend, no database,
 no emails. Everything resets on reload.
 
+The real system is the WordPress plugin in `wordpress/` (see `wordpress/README.md`).
+
 ## Run
 
 ```bash

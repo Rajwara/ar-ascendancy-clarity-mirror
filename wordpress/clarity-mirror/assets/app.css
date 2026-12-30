@@ -1,0 +1,52 @@
+/* Additions to clarity.css for what the demo bar did (language) and what the demo did not have. */
+.cmx a { text-decoration: none; }
+.cmx a.cmx-link { text-decoration: underline; }
+.cmx [hidden] { display: none !important; }
+.cmx-inline { display: inline-flex; }
+.cmx button.cmx-link { justify-self: start; align-self: flex-start; }
+.cmx-lang { display: inline-flex; align-self: flex-start; border: 1px solid var(--line-2); border-radius: 999px; padding: 2px; flex: none; }
+.cmx-lang a { padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.74rem; line-height: 1.4; color: var(--color-brown-soft); }
+.cmx-lang a:hover { color: var(--color-burgundy); }
+.cmx-lang a[aria-current="true"] { background: var(--color-logo); color: var(--color-brown); }
+.cmx-side-end { margin-top: auto; display: grid; gap: 0.8rem; }
+.cmx-login-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.cmx-qr svg { width: 11rem; height: 11rem; background: #fff; border-radius: var(--r-md); }
+.cmx-key { font-family: ui-monospace, monospace; font-size: 0.92rem; color: var(--color-brown); overflow-wrap: anywhere; }
+.cmx-codes { list-style: none; margin: 0; padding: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; background: var(--paper-2); border-radius: var(--r-md); }
+.cmx-codes code { font-family: ui-monospace, monospace; letter-spacing: 0.05em; }
+.cmx-enddate { display: flex; flex-wrap: wrap; align-items: end; gap: 0.7rem; }
+.cmx-more { padding: 0 1rem 1rem; }
+.cmx-msg-text { overflow-wrap: anywhere; }
+/* her overview shows every running client, not only three */
+.cmx-cards.is-all > .cmx-tile:nth-child(n) { display: flex; }
+.cmx-cards.is-all > p { grid-column: 1 / -1; }
+.cmx-topbar-end { flex: none; }
+
+/* PDF page: on screen a quiet preview, on paper only the letter itself */
+.cmx-printbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; width: min(52rem, calc(100% - 2rem)); margin: 0 auto; padding: 1.2rem 0; }
+.cmx-print-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media screen {
+  .cmx-print { display: block; width: min(52rem, calc(100% - 2rem)); margin: 0 auto 2rem; padding: clamp(1.3rem, 4vw, 3rem); background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+  .cmx-print-head { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; padding-bottom: 1.4rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--color-gold-line); }
+  .cmx-print-logo { width: 6rem; height: auto; }
+  .cmx-print h1 { font-family: var(--font-display); font-size: 1.9rem; }
+  .cmx-print h2 { font-family: var(--font-display); font-size: 1.2rem; margin: 1.4rem 0 0.5rem; }
+  .cmx-print-msg { padding: 0.4rem 0 0.4rem 1rem; border-left: 2px solid var(--color-cream-deep); margin-bottom: 0.6rem; }
+  .cmx-print-msg.is-alina { border-left-color: var(--color-gold-line); }
+  .cmx-print-who, .cmx-print-made, .cmx-print-kicker, .cmx-print-foot { font-size: 0.8rem; color: var(--color-brown-soft); }
+  .cmx-print-foot { margin-top: 1.6rem; }
+}
+@media print {
+  body, .cmx { background: #fff !important; }
+  .cmx { min-height: 0; }
+  .cmx-printbar { display: none; }
+  .cmx-print { position: static !important; }
+  /* long reflections may run over a page; a heading never stands alone at the bottom */
+  .cmx-print-entry { break-inside: auto !important; }
+  .cmx-print-entry h2, .cmx-print-who { break-after: avoid; }
+}
+
+/* in the demo these are buttons and take the surrounding font; links do the same here */
+.cmx a.cmx-btn, .cmx a.cmx-link, .cmx a.cmx-back { font: inherit; }
+.cmx-side-end .cmx-lang { justify-self: start; }
+.cmx-topbar .cmx-lang { align-self: center; }

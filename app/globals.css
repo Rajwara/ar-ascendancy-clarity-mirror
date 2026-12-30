@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #efe6df;
+  --color-cream-deep: #e7dcd3;
+  --color-cream-soft: #f4ede7;
+  --color-logo: #d6c1a3;
+  --color-gold: #d2b799;
+  --color-gold-line: #c9ad8c;
+  --color-brown: #4a3434;
+  --color-brown-soft: #6e5a5a;
+  --color-burgundy: #7c4242;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-bodoni), Georgia, serif;
+  --font-caviar: var(--font-caviar), sans-serif;
+  --font-pinyon: var(--font-pinyon), cursive;
+
+  --tracking-wide2: 0.22em;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-brown);
+}
+
+/* Editorial type utilities */
+.display {
+  font-family: var(--font-display);
+  font-weight: 460;
+  font-variation-settings: "opsz" 28;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-variation-settings: "opsz" 14;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.display-caps {
+  font-family: var(--font-display);
+  font-weight: 540;
+  font-variation-settings: "opsz" 12;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-caviar);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+/* Body copy scale */
+.copy {
+  font-size: 1.04rem;
+  line-height: 1.8;
+  color: var(--color-brown);
+}
+@media (min-width: 1024px) {
+  .copy { font-size: 1.1rem; }
+}
+.copy-soft {
+  color: var(--color-brown-soft);
+}
+
+/* Large editorial numeral */
+.numeral {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 60;
+  font-size: 4.5rem;
+  line-height: 0.9;
+  color: var(--color-gold);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1024px) {
+  .numeral { font-size: 5.5rem; }
+}
+
+.script {
+  font-family: var(--font-pinyon);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.measure {
+  max-width: 38rem;
+}
+
+/* Easing used by the Clarity Mirror styles */
+:root {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.2, 0.6, 0.2, 1);
+}

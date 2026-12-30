@@ -1,0 +1,37 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { fontVariables } from "./fonts";
+
+export const metadata: Metadata = {
+  title: "Clarity Mirror | A.R. ASCENDANCY",
+  description: "Clarity Mirror: the private reflection space of A.R. ASCENDANCY (demo).",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false },
+  },
+  // Favicon: the flat web version of her mark in logo gold #D6C1A3 (her decision on the typography page),
+  // on a brown tile so it reads on light and dark browser tabs. PNG files for Safari and home screens.
+  icons: {
+    icon: [
+      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#efe6df",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="de" className={fontVariables}>
+      <body>{children}</body>
+    </html>
+  );
+}

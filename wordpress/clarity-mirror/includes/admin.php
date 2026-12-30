@@ -45,7 +45,8 @@ final class Admin {
 		} else {
 			echo '<h2>Alina\'s access</h2>';
 			if ( 'invited' === $a->status ) {
-				echo self::button( 'invite', 'Send her invitation again' );
+				echo '<p>The last invitation went to <strong>' . e( $a->email ) . '</strong>. A new one goes to the address below, and the link in the old one stops working.</p>'
+					. self::button( 'invite', 'Send invitation again', '<p><label>Email <input name="email" type="email" size="36" value="' . e( $a->email ) . '" required></label></p>' );
 			}
 			if ( defined( 'CLARITY_MIRROR_RECOVERY' ) && CLARITY_MIRROR_RECOVERY && $a->totp_secret ) {
 				echo '<p>Recovery mode is on. Only do this together with her.</p>' . self::button( 'two-off', 'Reset her two-step verification' );
@@ -72,7 +73,16 @@ final class Admin {
 				}
 				break;
 			case 'invite':
-				$done = $a && 'invited' === $a->status && Mail::invite( $a );
+				// Until she has set her password, a wrong address can still be corrected here.
+				$email = Accounts::norm( (string) wp_unslash( $_POST['email'] ?? '' ) );
+				$other = Accounts::by_email( $email );
+				if ( $a && 'invited' === $a->status && is_email( $email ) && ( ! $other || $other->id === $a->id ) ) {
+					if ( $email !== $a->email ) {
+						Accounts::update( (int) $a->id, [ 'email' => $email ] );
+						Audit::log( $who, 'alina-email-changed', (int) $a->id );
+					}
+					$done = Mail::invite( Accounts::find( (int) $a->id ) );
+				}
 				break;
 			case 'two-off':
 				if ( $a && defined( 'CLARITY_MIRROR_RECOVERY' ) && CLARITY_MIRROR_RECOVERY ) {

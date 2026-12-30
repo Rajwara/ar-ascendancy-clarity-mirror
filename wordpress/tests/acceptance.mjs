@@ -95,11 +95,18 @@ const wpLogin = async (p, code) => {
 };
 await wpLogin(wp);
 await wp.goto(BASE + "/wp-admin/tools.php?page=clarity-mirror");
+await wp.fill("[name=email]", "wrong@example.com");
 await wp.click("text=Create and invite");
+await wp.waitForLoadState();
+const wrongLink = link(lastMail("wrong@example.com"));
+await wp.fill("[name=email]", "office@ar-ascendancy.com");
+await wp.click("text=Send invitation again");
 await wp.waitForLoadState();
 ok("Alina invited by email", lastMail("office@ar-ascendancy.com")?.subject.includes("Clarity Mirror"));
 const alina = await visitor();
 const PW_A = "Morgenlicht-am-See-27";
+await alina.goto(wrongLink);
+ok("a wrong address can be corrected, its link is dead", (await alina.locator("[name=password]").count()) === 0);
 await alina.goto(link(lastMail("office@")));
 await alina.fill("[name=password]", "kurz1"); await alina.fill("[name=repeat]", "kurz1");
 await alina.evaluate(() => document.querySelectorAll("input").forEach((i) => i.removeAttribute("minlength")));

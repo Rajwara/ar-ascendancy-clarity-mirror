@@ -233,10 +233,11 @@ export const SEED: Client[] = [
 ];
 
 export const DEFAULTS = {
-  /* Her welcome text of 14 Dec, with her addition of 29 Dec ("Ich arbeite auch gerne mit deinen Impulsen.") */
+  /* Her welcome text of 14 Dec, with her addition of 29 Dec ("Ich arbeite auch gerne mit deinen Impulsen."),
+     on the same line as the sentence before it (31 Dec) */
   welcome: {
-    de: "Willkommen in deinem Clarity Mirror.\nDies ist dein persönlicher Raum für bewusste Reflexion zwischen unseren Sessions.\nWann immer ein Gedanke, eine emotionale Reaktion, ein wiederkehrendes Muster oder eine Entscheidung auftaucht, darfst du sie hier festhalten.\nDu musst nicht alles durchdacht haben, bevor du es teilst.\nIch arbeite auch gerne mit deinen Impulsen.\nIch reflektiere deine Gedanken persönlich, hinterfrage Perspektiven, wo es nötig ist, und unterstütze dich dabei, mehr Klarheit und Selbstwahrnehmung zu entwickeln.\nThink consciously. Change everything.",
-    en: "Welcome to your Clarity Mirror.\nThis is your personal space for conscious reflection between our sessions.\nWhenever a thought, an emotional response, a recurring pattern or a decision arises, you are welcome to capture it here.\nYou don't need to have everything figured out before sharing it.\nI'm also happy to work with your impulses.\nI will personally reflect on your thoughts, challenge perspectives where needed and support you in developing greater clarity and self-awareness.\nThink consciously. Change everything.",
+    de: "Willkommen in deinem Clarity Mirror.\nDies ist dein persönlicher Raum für bewusste Reflexion zwischen unseren Sessions.\nWann immer ein Gedanke, eine emotionale Reaktion, ein wiederkehrendes Muster oder eine Entscheidung auftaucht, darfst du sie hier festhalten.\nDu musst nicht alles durchdacht haben, bevor du es teilst. Ich arbeite auch gerne mit deinen Impulsen.\nIch reflektiere deine Gedanken persönlich, hinterfrage Perspektiven, wo es nötig ist, und unterstütze dich dabei, mehr Klarheit und Selbstwahrnehmung zu entwickeln.\nThink consciously. Change everything.",
+    en: "Welcome to your Clarity Mirror.\nThis is your personal space for conscious reflection between our sessions.\nWhenever a thought, an emotional response, a recurring pattern or a decision arises, you are welcome to capture it here.\nYou don't need to have everything figured out before sharing it. I'm also happy to work with your impulses.\nI will personally reflect on your thoughts, challenge perspectives where needed and support you in developing greater clarity and self-awareness.\nThink consciously. Change everything.",
   },
   /* Her guidelines, as she set them on 29 Dec */
   guidelines: {

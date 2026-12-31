@@ -178,6 +178,8 @@ ok("consent comes first", at(a) === "/consent");
 await a.goto(BASE + "/reflections"); ok("nothing before consent", at(a) === "/consent");
 await a.click(".cmx-form button"); ok("consent must be ticked", (await a.locator(".cmx-err").count()) === 1);
 await a.check("[name=agree]"); await a.click(".cmx-form button");
+if (process.env.SHOT) await a.screenshot({ path: process.env.SHOT, fullPage: true });
+ok("impulses sentence stands in the paragraph above", (await a.locator(".cmx-welcome-letter p", { hasText: "bevor du es teilst. Ich arbeite auch gerne mit deinen Impulsen." }).count()) === 1);
 ok("welcome page on first visit", at(a) === "/welcome" && (await h1(a)).startsWith("Willkommen in deinem"));
 await a.click("button[name=write]");
 ok("lead line", (await a.innerText(".cmx-write")).includes("Let’s get your thoughts sorted."));
@@ -234,7 +236,6 @@ ok("filter answered", (await a.locator(".cmx-row:visible").count()) === 1);
 
 }
 await wp.goto(BASE + "/wp-admin/tools.php?page=clarity-mirror");
-if (process.env.SHOT) await wp.screenshot({ path: process.env.SHOT });
 ok("setup page leads to the studio and the client sign-in", (await wp.locator(`.wrap a[href="${BASE}/studio"]`).count()) === 1 && (await wp.locator(`.wrap a[href="${BASE}/login"]`).count()) === 1);
 ok("setup page shows no client", !(await wp.innerText(".wrap")).includes("helena"));
 console.log("Separation of clients");

@@ -55,3 +55,4 @@
 .cmx-field > .cmx-pw-top { padding-left: 0; }
 .cmx-pw-top label { padding-left: 0.2rem; }
 .cmx-pw-show { padding: 0.35rem 0.2rem; margin: -0.35rem 0; color: var(--color-burgundy); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.cmx .cmx-login-actions button.cmx-link { align-self: center; }

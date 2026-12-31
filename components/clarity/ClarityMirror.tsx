@@ -20,13 +20,13 @@ type Role = "client" | "alina";
 type CView = "home" | "reflections" | "guide";
 type AView = "home" | "clients" | "new" | "settings";
 
-const V = 10;
+const V = 11;
 const PHOTO = {
   login: `/media/clarity-mirror.jpg?v=${V}`, // her picture for the tool (ClarityMirrorPicture.jpg, 23 Dec)
   alina: `/media/offer-story.jpg?v=${V}`, // welcome page
   avatar: `/media/alina-avatar.jpg?v=${V}`, // same photo, cut so that her face fills the circle (31 Dec)
-  hero: `/media/offer-quote.jpg?v=${V}`, // client overview: same shot as the studio, without the office chair and with more room beside her arm (31 Dec)
-  studio: `/media/offer-quote.jpg?v=${V}`, // her own overview: new photo of 31 Dec
+  hero: `/media/offer-quote.jpg?v=${V}`, // client overview: same shot as the studio (IMG_0525), cropped so the office chair is out of view
+  studio: `/media/offer-quote.jpg?v=${V}`, // her own overview: IMG_0525
 };
 const ME = "helena";
 const DEMO_PW = "clarity-demo";

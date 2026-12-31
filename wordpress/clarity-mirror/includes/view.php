@@ -114,13 +114,19 @@ final class View {
 				. '<p class="cmx-lock">' . self::icon( 'lock', 15 ) . '<span>' . e( ( $alina ? '' : t( 'inviteOnly' ) . ' ' ) . t( 'lockNote' ) ) . '</span></p>';
 		} );
 	}
-	public static function forgot(): void {
-		$role = isset( $_GET['studio'] ) ? 'alina' : 'client';
+	public static function forgot( string $role = '' ): void {
+		$role = $role ?: ( isset( $_GET['studio'] ) ? 'alina' : 'client' );
 		self::door( t( 'forgotTitle' ), 'clarity-mirror.jpg', static function () use ( $role ) {
 			self::intro( t( 'claimTag' ), t( 'forgotTitle' ), t( 'forgotLead' ) );
 			echo self::open_form( 'forgot', [ 'role' => $role ] )
 				. '<label class="cmx-field"><span>' . e( t( 'email' ) ) . '</span><input type="email" name="email" autocomplete="username" required></label>'
 				. '<div class="cmx-login-actions"><button type="submit" class="cmx-btn">' . e( t( 'forgotSend' ) ) . self::icon( 'mail', 15 ) . '</button><a class="cmx-link" href="' . e( Web::link( 'alina' === $role ? 'studio/login' : 'login' ) ) . '">' . e( t( 'back' ) ) . '</a></div></form>';
+		} );
+	}
+	public static function forgot_sent( string $role ): void {
+		self::door( t( 'forgotSentTitle' ), 'clarity-mirror.jpg', static function () use ( $role ) {
+			self::intro( t( 'claimTag' ), t( 'forgotSentTitle' ), t( 'forgotSentLead' ) );
+			echo '<p class="cmx-note" role="status">' . e( t( 'forgotSentHint' ) ) . '</p><div class="cmx-login-actions"><a class="cmx-btn" href="' . e( Web::link( 'alina' === $role ? 'studio/login' : 'login' ) ) . '">' . e( t( 'back' ) ) . '</a></div>';
 		} );
 	}
 	public static function set_password( string $raw, string $error = '' ): void {

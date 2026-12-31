@@ -135,11 +135,14 @@ final class Web {
 			$acc ? View::set_password( $raw ) : View::dead_link();
 			return;
 		}
+		if ( 'forgot' === $path ) { // also while signed in: a used link leads here
+			View::forgot( $a->role ?? '' );
+			return;
+		}
 		if ( ! $a ) {
 			match ( $path ) {
 				'login'        => View::login( 'client' ),
 				'studio/login' => View::login( 'alina' ),
-				'forgot'       => View::forgot(),
 				default        => self::go( 'studio' === $seg[0] ? 'studio/login' : 'login' ),
 			};
 			return;
@@ -159,7 +162,7 @@ final class Web {
 			View::two_setup( self::pending_secret(), 'full' === $stage );
 			return;
 		}
-		if ( in_array( $path, [ 'login', 'studio/login', 'two-step', 'forgot' ], true ) ) {
+		if ( in_array( $path, [ 'login', 'studio/login', 'two-step' ], true ) ) {
 			self::go( $home );
 		}
 		'alina' === $a->role ? self::show_studio( $seg ) : self::show_client( $a, $path, $seg );
@@ -316,7 +319,7 @@ final class Web {
 				$link = Link::create( (int) $a->id, 2 * HOUR_IN_SECONDS );
 				Mail::send( 'forgot', $a, null, $link );
 			}
-			View::login( $role, '', t( 'forgotToast' ) );
+			View::forgot_sent( $role );
 			exit;
 		}
 		$n  = Throttle::hit( "login:$email" );

@@ -273,11 +273,14 @@ const y = await visitor(); const same = [];
 for (let i = 0; i < 5; i++) { await signIn(y, "nobody@example.com", "falsch"); same.push(await y.locator(".cmx-err").innerText()); }
 ok("unknown address looks the same", JSON.stringify(same) === JSON.stringify(tries));
 await x.goto(BASE + "/forgot"); await x.fill("[name=email]", "helena@example.com"); await x.click(".cmx-form button");
+ok("after asking for a link: check your inbox", (await h1(x)) === "Schau in dein Postfach");
 ok("reset email", lastMail("helena@").subject === "Neues Passwort für deinen Clarity Mirror");
 const PA2 = "Bernstein+Nordwind4";
 await setPassword(x, lastMail("helena@"), PA2);
 await a.goto(BASE + "/"); ok("reset signs out everywhere", at(a) === "/login");
 await signIn(a, "helena@example.com", PA2); ok("new password works, lock lifted", at(a) === "/");
+await a.goto(BASE + "/set-password?token=used"); await a.click("a.cmx-btn");
+ok("used link leads to the form while signed in", at(a) === "/forgot" && (await a.locator("[name=email]").count()) === 1);
 await a.goto(BASE + "/reflections"); ok("entries are kept", (await a.locator(".cmx-row").count()) === 3);
 const jar = await a.context().cookies(BASE);
 ok("only the login cookie, gone when the browser closes", jar.length === 1 && jar[0].httpOnly && jar[0].expires === -1, JSON.stringify(jar));

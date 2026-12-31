@@ -254,7 +254,7 @@ const de = {
   mailReminder: "Erinnerung 5 Tage vor Ende",
   mailEnded: "Zugang beendet",
   mailSubject: "Betreff",
-  hi: (n: string) => `Liebe ${n},`,
+  hi: (n: string) => `Hallo ${n},`,
   mInviteS: "Dein persönlicher Zugang zum Clarity Mirror",
   mInviteB: "ich habe deinen Clarity Mirror eingerichtet. Über den folgenden Link legst du dein Passwort fest. Der Link ist 72 Stunden gültig.",
   mReplyS: "Neue Antwort in deinem Clarity Mirror",

@@ -300,7 +300,7 @@ final class View {
 		$reply = current( array_filter( $list, static fn( $e ) => ! $e->open ) ) ?: null;
 		self::frame( t( 'navHome' ), '', static function () use ( $a, $list, $reply ) {
 			echo '<div class="cmx-page"><header class="cmx-hello"><p class="cmx-quiet">' . e( t( 'todayIs', fmt( Dates::today(), 'day' ) ) ) . '</p><h1 class="cmx-h1">' . e( t( 'hello', first_name( $a->name ) ) ) . '</h1></header>';
-			echo self::hero( 'about-heute-d.jpg', 'is-client', '<p class="cmx-kicker">' . e( t( $reply ? 'heroNewReply' : 'heroQuiet' ) ) . '</p>' . ( $reply
+			echo self::hero( 'offer-quote.jpg', 'is-client', '<p class="cmx-kicker">' . e( t( $reply ? 'heroNewReply' : 'heroQuiet' ) ) . '</p>' . ( $reply
 				? '<blockquote class="cmx-hero-quote">' . e( excerpt( $reply->last->text, 150 ) ) . '</blockquote><p class="cmx-quiet">' . e( t( 'heroFrom', fmt( $reply->date, 'mid' ) ) ) . '</p>' . self::btn( "reflections/$reply->id", t( 'heroRead' ), 'ne' )
 				: '<p class="cmx-hero-quote">' . e( t( 'heroQuietLead' ) ) . '</p>' . self::btn( 'reflections/new', t( 'heroWrite' ), 'ne' ) ) );
 			echo self::quick( [ [ 'pen', 'qaNew', 'reflections/new' ], [ 'mirror', 'qaHistory', 'reflections' ], [ 'book', 'qaGuide', 'guide' ], [ 'download', 'qaPdf', 'print' ] ] );

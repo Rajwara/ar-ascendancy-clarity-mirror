@@ -443,6 +443,7 @@ body { background: var(--color-cream); color: var(--color-brown); font-family: v
 .cmx-msg-text { margin: 0; font-size: 0.98rem; line-height: 1.7; white-space: pre-wrap; }
 .cmx-msg-text.is-serif { font-family: var(--font-display); font-weight: 450; font-variation-settings: "opsz" 14; font-size: 1.1rem; line-height: 1.6; }
 .cmx-sign { margin: 0.1rem 0 0; font-size: var(--script-size); }
+.cmx-msg .cmx-sign { font-size: 1.6rem; } /* smaller under her replies, the welcome message keeps its size (31 Dec) */
 .cmx-entry { border-radius: var(--r-md); }
 .cmx-entry.is-open { display: grid; gap: 1rem; padding-top: 0.4rem; }
 .cmx-entry.is-open > header { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }

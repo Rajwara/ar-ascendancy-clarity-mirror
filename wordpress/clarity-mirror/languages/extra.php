@@ -27,7 +27,7 @@ return [
 
 	// Two-step
 	'setupTitle'    => [ 'de' => 'Zwei-Schritt-Bestätigung einrichten', 'en' => 'Set up two-step verification' ],
-	'setupLead'     => [ 'de' => 'Öffne eine Authenticator-App auf deinem Telefon, scanne den Code und gib danach die 6 Ziffern ein, die die App anzeigt.', 'en' => 'Open an authenticator app on your phone, scan the code and then enter the 6 digits the app shows.' ],
+	'setupLead'     => [ 'de' => 'Öffne eine Authenticator-App auf deinem Telefon, scanne den Code und gib danach die 6 Ziffern ein, die die App anzeigt. Auf dem iPhone geht das mit der App „Passwörter“, auf Android zum Beispiel mit „Google Authenticator“ (kostenlos).', 'en' => 'Open an authenticator app on your phone, scan the code and then enter the 6 digits the app shows. On an iPhone you can use the “Passwords” app, on Android for example “Google Authenticator” (free).' ],
 	'setupKey'      => [ 'de' => 'Oder gib diesen Schlüssel in der App ein:', 'en' => 'Or enter this key in the app:' ],
 	'recoverTitle'  => [ 'de' => 'Deine Ersatzcodes', 'en' => 'Your recovery codes' ],
 	'recoverLead'   => [ 'de' => 'Falls dein Telefon verloren geht, kannst du dich mit einem dieser Codes anmelden. Jeder gilt einmal. Bewahre sie sicher auf, sie werden nur jetzt angezeigt.', 'en' => 'If you lose your phone, you can sign in with one of these codes. Each works once. Keep them safe, they are only shown now.' ],

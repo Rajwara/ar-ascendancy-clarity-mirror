@@ -72,3 +72,10 @@ It deletes all accounts in that installation. Passed with WordPress 7.2 and 6.4.
 
 If the upload is refused: the zip is 2.7 MB and some servers allow 2 MB. Raise `upload_max_filesize`, or
 copy the folder `clarity-mirror` to `wp-content/plugins/`.
+
+## Tell Alina at handover: apps for the two-step codes
+
+Two-step verification is required for Alina and optional for clients (Settings).
+
+- iPhone: the built-in "Passwords" app (German: "Passwörter") stores the codes, nothing to install.
+- Android and other phones: "Google Authenticator" (free), or any other authenticator app.

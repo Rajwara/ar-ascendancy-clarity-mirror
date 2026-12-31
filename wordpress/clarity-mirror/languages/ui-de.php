@@ -214,7 +214,7 @@ return [
 	'mailReminder' => 'Erinnerung 5 Tage vor Ende',
 	'mailEnded' => 'Zugang beendet',
 	'mailSubject' => 'Betreff',
-	'hi' => 'Liebe {1},',
+	'hi' => 'Hallo {1},',
 	'mInviteS' => 'Dein persönlicher Zugang zum Clarity Mirror',
 	'mInviteB' => 'ich habe deinen Clarity Mirror eingerichtet. Über den folgenden Link legst du dein Passwort fest. Der Link ist 72 Stunden gültig.',
 	'mReplyS' => 'Neue Antwort in deinem Clarity Mirror',

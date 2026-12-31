@@ -1351,7 +1351,7 @@ export default function ClarityMirror() {
 
       {stage !== "app" && (
         <main className="cmx-login">
-          <figure className="cmx-login-photo">
+          <figure className={`cmx-login-photo ${stage === "welcome" ? "is-welcome" : ""}`}>
             <Image src={stage === "welcome" ? PHOTO.alina : PHOTO.login} alt={stage === "welcome" ? "Alina Rogall" : ""} width={1600} height={2000} unoptimized priority className={stage === "welcome" ? undefined : "is-mirror"} />
           </figure>
           <div className="cmx-login-side">

@@ -68,7 +68,7 @@ final class View {
 	private static function door( string $title, string $photo, callable $side, string $toast = '', bool $qr = false ): void {
 		self::head( $title, $qr ? 'qr' : '' );
 		$mirror = 'clarity-mirror.jpg' === $photo;
-		echo '<div class="cmx v1"><main class="cmx-login"><figure class="cmx-login-photo"><img src="' . self::asset( "media/$photo" ) . '" alt="' . ( $mirror ? '' : 'Alina Rogall' ) . '" width="1600" height="2000"' . ( $mirror ? ' class="is-mirror"' : '' ) . '></figure><div class="cmx-login-side">'
+		echo '<div class="cmx v1"><main class="cmx-login"><figure class="cmx-login-photo' . ( $mirror ? '' : ' is-welcome' ) . '"><img src="' . self::asset( "media/$photo" ) . '" alt="' . ( $mirror ? '' : 'Alina Rogall' ) . '" width="1600" height="2000"' . ( $mirror ? ' class="is-mirror"' : '' ) . '></figure><div class="cmx-login-side">'
 			. '<div class="cmx-login-top"><img src="' . self::asset( 'logo/lockup-original@2x.png' ) . '" alt="A.R. ASCENDANCY" width="1000" height="1000" class="cmx-login-logo">' . self::langs() . '</div>';
 		$side();
 		if ( $mirror ) {

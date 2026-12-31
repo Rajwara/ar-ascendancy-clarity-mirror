@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Clarity Mirror
  * Description: The private reflection space of A.R. ASCENDANCY. Takes over the whole front end of this WordPress installation.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: PENAXIS for A.R. ASCENDANCY
@@ -13,7 +13,7 @@ namespace ClarityMirror;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION    = '1.0.4';
+const VERSION    = '1.0.5';
 const DB_VERSION = '1';
 define( 'CLARITY_MIRROR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CLARITY_MIRROR_URL', plugin_dir_url( __FILE__ ) );

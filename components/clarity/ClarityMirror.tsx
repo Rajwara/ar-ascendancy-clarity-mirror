@@ -20,12 +20,12 @@ type Role = "client" | "alina";
 type CView = "home" | "reflections" | "guide";
 type AView = "home" | "clients" | "new" | "settings";
 
-const V = 9;
+const V = 10;
 const PHOTO = {
   login: `/media/clarity-mirror.jpg?v=${V}`, // her picture for the tool (ClarityMirrorPicture.jpg, 23 Dec)
   alina: `/media/offer-story.jpg?v=${V}`, // welcome page and avatar
   hero: `/media/about-heute-d.jpg?v=${V}`, // client overview: her IMG_0526, her choice of 30 Dec
-  studio: `/media/offer-quote.jpg?v=${V}`, // her own overview: a different photo, as she asked on 29 Dec
+  studio: `/media/offer-quote.jpg?v=${V}`, // her own overview: new photo of 31 Dec
 };
 const ME = "helena";
 const DEMO_PW = "clarity-demo";

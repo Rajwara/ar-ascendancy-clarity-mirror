@@ -197,7 +197,7 @@ return [
 	'quotaTitle' => 'This week',
 	'quotaOf' => '{1} of {2} new reflections',
 	'quotaFree' => 'New reflections without limit',
-	'quotaReached' => 'You have used your new reflections for this week. From Monday you can start a new one again. You can continue existing reflections at any time. For a matter you want to prioritize, use your Priority Support Slot.',
+	'quotaReached' => 'You have used your new reflections for this week. From Monday you can start a new one again. You can continue existing reflections at any time. For organisational matters, please email me at office@ar-ascendancy.com.',
 	'quotaNote' => 'Continuing an existing reflection does not count.',
 	'setQuota' => 'New reflections per week, per programme',
 	'setQuotaNote' => '0 means no limit. The numbers are a suggestion, you decide them. Continuing a reflection does not count.',

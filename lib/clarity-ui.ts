@@ -237,7 +237,7 @@ const de = {
   quotaOf: (u: number, l: number) => `${u} von ${l} neuen Reflexionen`,
   quotaFree: "Neue Reflexionen ohne Begrenzung",
   quotaReached:
-    "Du hast deine neuen Reflexionen für diese Woche genutzt. Ab Montag kannst du wieder eine neue beginnen. Bestehende Reflexionen kannst du jederzeit fortsetzen. Für ein Thema mit Priorität nutze deinen Priority Support Slot.",
+    "Du hast deine neuen Reflexionen für diese Woche genutzt. Ab Montag kannst du wieder eine neue beginnen. Bestehende Reflexionen kannst du jederzeit fortsetzen. Für Organisatorisches schreib mir bitte eine E-Mail an office@ar-ascendancy.com.",
   quotaNote: "Fortsetzungen einer bestehenden Reflexion zählen nicht.",
   setQuota: "Neue Reflexionen pro Woche, je Programm",
   setQuotaNote: "0 bedeutet ohne Begrenzung. Die Zahlen sind ein Vorschlag, du legst sie fest. Fortsetzungen einer Reflexion zählen nicht.",
@@ -498,7 +498,7 @@ const en: Strings = {
   quotaOf: (u, l) => `${u} of ${l} new reflections`,
   quotaFree: "New reflections without limit",
   quotaReached:
-    "You have used your new reflections for this week. From Monday you can start a new one again. You can continue existing reflections at any time. For a matter you want to prioritize, use your Priority Support Slot.",
+    "You have used your new reflections for this week. From Monday you can start a new one again. You can continue existing reflections at any time. For organisational matters, please email me at office@ar-ascendancy.com.",
   quotaNote: "Continuing an existing reflection does not count.",
   setQuota: "New reflections per week, per programme",
   setQuotaNote: "0 means no limit. The numbers are a suggestion, you decide them. Continuing a reflection does not count.",

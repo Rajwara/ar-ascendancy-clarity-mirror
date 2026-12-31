@@ -197,7 +197,7 @@ return [
 	'quotaTitle' => 'Diese Woche',
 	'quotaOf' => '{1} von {2} neuen Reflexionen',
 	'quotaFree' => 'Neue Reflexionen ohne Begrenzung',
-	'quotaReached' => 'Du hast deine neuen Reflexionen für diese Woche genutzt. Ab Montag kannst du wieder eine neue beginnen. Bestehende Reflexionen kannst du jederzeit fortsetzen. Für ein Thema mit Priorität nutze deinen Priority Support Slot.',
+	'quotaReached' => 'Du hast deine neuen Reflexionen für diese Woche genutzt. Ab Montag kannst du wieder eine neue beginnen. Bestehende Reflexionen kannst du jederzeit fortsetzen. Für Organisatorisches schreib mir bitte eine E-Mail an office@ar-ascendancy.com.',
 	'quotaNote' => 'Fortsetzungen einer bestehenden Reflexion zählen nicht.',
 	'setQuota' => 'Neue Reflexionen pro Woche, je Programm',
 	'setQuotaNote' => '0 bedeutet ohne Begrenzung. Die Zahlen sind ein Vorschlag, du legst sie fest. Fortsetzungen einer Reflexion zählen nicht.',

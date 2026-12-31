@@ -132,6 +132,7 @@ const secret = (await alina.locator(".cmx-key").innerText()).replace(/\s/g, "");
 if (SHOTS) await alina.screenshot({ path: `${SHOTS}/setup.png` });
 await alina.fill("[name=code]", "000000"); await alina.click(".cmx-form button");
 ok("wrong code refused", (await alina.locator(".cmx-err").count()) === 1);
+if (Date.now() % 30000 > 25000) await alina.waitForTimeout(5500); // the previous code must still be valid when it arrives
 const used = totp(secret, -1);
 await alina.fill("[name=code]", used); await alina.click(".cmx-form button");
 const codes = await alina.locator(".cmx-codes code").allInnerTexts();
@@ -213,7 +214,7 @@ await write(a, "Fortsetzung zum Thema");
 ok("either side continues the thread", (await a.locator(".cmx-msg").count()) === 3);
 await a.goto(BASE + "/reflections/new"); await write(a, "Dritte Reflexion");
 await a.goto(BASE + "/reflections/new");
-ok("allowance: 3 of 3 used, continuing not counted", (await a.locator(".cmx-composer").count()) === 0 && (await a.innerText(".cmx-write")).includes("Priority Support Slot"));
+ok("allowance: 3 of 3 used, continuing not counted", (await a.locator(".cmx-composer").count()) === 0 && (await a.innerText(".cmx-write")).includes("E-Mail an office@") && !(await a.innerText(".cmx-write")).includes("Priority"));
 await a.goto(BASE + "/reflections");
 await a.fill("[data-search]", "lavendel");
 await a.waitForFunction(() => document.querySelectorAll(".cmx-row:not([hidden])").length === 1);

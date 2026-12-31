@@ -37,6 +37,8 @@ services:
   wordpress:
     image: wordpress:php8.3-apache
     <<: *wp
+    # No idle connections: through Docker's local port they sometimes hang for about 14 seconds.
+    command: [ "sh", "-c", "echo KeepAlive Off > /etc/apache2/conf-enabled/keepalive.conf; exec docker-entrypoint.sh apache2-foreground" ]
     depends_on: { db: { condition: service_healthy } }
     ports: [ "127.0.0.1:8090:80" ]
     healthcheck:

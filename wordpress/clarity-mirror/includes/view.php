@@ -30,7 +30,7 @@ final class View {
 	private static function avatar( ?object $c, string $size ): string {
 		return $c
 			? "<span class=\"cmx-av is-$size\" aria-hidden=\"true\">" . e( initials( $c->name ) ) . '</span>'
-			: "<span class=\"cmx-av is-$size is-photo\" aria-hidden=\"true\"><img src=\"" . self::asset( 'media/offer-story.jpg' ) . '" alt="" width="160" height="160"></span>';
+			: "<span class=\"cmx-av is-$size is-photo\" aria-hidden=\"true\"><img src=\"" . self::asset( 'media/alina-avatar.jpg' ) . '" alt="" width="160" height="160"></span>';
 	}
 	private static function langs(): string {
 		$out = '<nav class="cmx-lang" aria-label="' . e( t( 'language' ) ) . '">';

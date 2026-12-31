@@ -23,7 +23,8 @@ type AView = "home" | "clients" | "new" | "settings";
 const V = 10;
 const PHOTO = {
   login: `/media/clarity-mirror.jpg?v=${V}`, // her picture for the tool (ClarityMirrorPicture.jpg, 23 Dec)
-  alina: `/media/offer-story.jpg?v=${V}`, // welcome page and avatar
+  alina: `/media/offer-story.jpg?v=${V}`, // welcome page
+  avatar: `/media/alina-avatar.jpg?v=${V}`, // same photo, cut so that her face fills the circle (31 Dec)
   hero: `/media/about-heute-d.jpg?v=${V}`, // client overview: her IMG_0526, her choice of 30 Dec
   studio: `/media/offer-quote.jpg?v=${V}`, // her own overview: new photo of 31 Dec
 };
@@ -323,7 +324,7 @@ export default function ClarityMirror() {
       </span>
     ) : (
       <span className={`cmx-av is-${size} is-photo`} aria-hidden="true">
-        <Image src={PHOTO.alina} alt="" width={160} height={160} unoptimized />
+        <Image src={PHOTO.avatar} alt="" width={160} height={160} unoptimized />
       </span>
     );
 

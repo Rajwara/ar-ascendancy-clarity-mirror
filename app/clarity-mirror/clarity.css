@@ -140,7 +140,7 @@
 .cmx-av.is-sm { width: 2.3rem; height: 2.3rem; font-size: 0.82rem; }
 .cmx-av.is-md { width: 2.9rem; height: 2.9rem; font-size: 0.95rem; }
 .cmx-av.is-lg { width: 4rem; height: 4rem; font-size: 1.25rem; }
-.cmx-av.is-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.cmx-av.is-photo img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── page building blocks ── */
 .cmx-page { display: grid; gap: 1.25rem; padding: 0.6rem 0.6rem 0; }
@@ -395,7 +395,10 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
   .cmx-demo { padding: 0.6rem 1rem; }
   .cmx-login { grid-template-columns: minmax(0, 1fr); width: calc(100% - 1.5rem); margin: 0.75rem auto 1.5rem; padding: 0.6rem; border-radius: 1.6rem; }
   .cmx-login-photo { min-height: 0; aspect-ratio: 4 / 3.4; border-radius: 1.2rem; }
-  .cmx-login-photo img.is-mirror { object-position: 50% 24%; }
+  /* taller on phones, so the chair in front of the mirror is seen too (her request of 31 Dec) */
+  .cmx-login-photo:not(.is-welcome) { aspect-ratio: 4 / 5; max-height: 44rem; width: 100%; }
+  .cmx-login-photo img.is-mirror { object-position: 50% 68%; }
+  @media (min-width: 600px) { .cmx-login-photo img.is-mirror { object-position: 50% 46%; } }
   .cmx-login-photo.is-welcome { align-self: auto; aspect-ratio: 4 / 3.4; }
   .cmx-login-photo.is-welcome img { object-position: 50% 54%; }
   .cmx-login-side { padding: 1.6rem 1rem 1.2rem; }
@@ -431,6 +434,9 @@ details.cmx-entry > .cmx-thread { padding: 0.2rem 1rem 1rem; }
 
   .cmx-hero { grid-template-columns: minmax(0, 1fr); padding: 0.6rem; border-radius: 1.6rem; }
   .cmx-hero-photo { order: -1; min-height: 0; aspect-ratio: 16 / 10; border-radius: 1.2rem; }
+  /* client overview: zoomed out, whole head and hand (her request of 31 Dec) */
+  .cmx-hero-photo:has(.is-client) { aspect-ratio: 1; max-height: 36rem; width: 100%; }
+  .cmx-hero-photo img.is-client { object-position: 50% 45%; }
   .cmx-hero-text { padding: 0.8rem 0.7rem 1rem; }
   .cmx-quick { justify-content: space-between; gap: 0.6rem; padding: 0; }
   .cmx-quick button { min-width: 0; flex: 1; font-size: 0.74rem; }

@@ -32,6 +32,10 @@ From then on the WordPress admin login also asks for the code from Alina's app, 
 without her. Every admin login is listed in her Settings. If phone and recovery codes are both lost:
 `define( 'CLARITY_MIRROR_RECOVERY', true );`, reset under Tools > Clarity Mirror, remove the line.
 
+**Test phase only:** `define( 'CLARITY_MIRROR_TEST_LOGIN', true );` lets Alina into the studio with her password
+alone. Nothing is deleted; without the line her code is asked for again. The WordPress admin login keeps asking
+for it. Never use it with real clients: the setup check shows ✗ as long as it is there.
+
 ## Addresses
 
 Clients: `/` · Alina: `/studio` · add `?lang=en` for English before signing in

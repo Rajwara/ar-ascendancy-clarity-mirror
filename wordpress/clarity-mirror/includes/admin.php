@@ -19,6 +19,7 @@ final class Admin {
 			'Daily job ran in the last 26 hours'                             => $job && strtotime( $job['at'] . ' UTC' ) > time() - 26 * HOUR_IN_SECONDS && ! $job['errors'],
 			'Alina has an access'                                            => (bool) Accounts::alina(),
 			'Alina\'s two-step verification is set up'                       => (bool) ( Accounts::alina()->totp_secret ?? null ),
+			'Test sign-in without code is off (CLARITY_MIRROR_TEST_LOGIN)'    => ! ( defined( 'CLARITY_MIRROR_TEST_LOGIN' ) && CLARITY_MIRROR_TEST_LOGIN ),
 			'Recovery mode is off'                                           => ! ( defined( 'CLARITY_MIRROR_RECOVERY' ) && CLARITY_MIRROR_RECOVERY ),
 			'File editor off (DISALLOW_FILE_EDIT)'                           => defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT,
 			'Error display off'                                              => ! ( defined( 'WP_DEBUG' ) && WP_DEBUG && ( ! defined( 'WP_DEBUG_DISPLAY' ) || WP_DEBUG_DISPLAY ) ),

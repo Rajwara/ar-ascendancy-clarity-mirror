@@ -161,6 +161,11 @@ final class Link {
 
 /* Authenticator app codes (RFC 6238: SHA-1, 6 digits, 30 seconds). */
 final class Totp {
+	/** Test phase only: define( 'CLARITY_MIRROR_TEST_LOGIN', true ) lets Alina into the studio with her password alone.
+	    Her app and recovery codes stay stored and are asked for again as soon as the line is gone. */
+	public static function paused( object $account ): bool {
+		return 'alina' === $account->role && defined( 'CLARITY_MIRROR_TEST_LOGIN' ) && true === CLARITY_MIRROR_TEST_LOGIN;
+	}
 	private const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 	public static function secret(): string {

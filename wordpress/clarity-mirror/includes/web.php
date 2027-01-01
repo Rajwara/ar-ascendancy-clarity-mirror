@@ -148,6 +148,10 @@ final class Web {
 			return;
 		}
 		$home = 'alina' === $a->role ? 'studio' : '';
+		if ( 'full' !== $stage && Totp::paused( $a ) ) { // was waiting for the code when the pause began
+			Session::start( $a, 'full' );
+			self::go( $home );
+		}
 		if ( 'code' === $stage ) {
 			'two-step' === $path ? View::two_step() : self::go( 'two-step' );
 			return;
@@ -338,7 +342,7 @@ final class Web {
 			Accounts::update( (int) $a->id, [ 'lang' => 'en' ] );
 			$a->lang = 'en';
 		}
-		Session::start( $a, $a->totp_secret ? 'code' : ( $must ? 'setup' : 'full' ) );
+		Session::start( $a, Totp::paused( $a ) ? 'full' : ( $a->totp_secret ? 'code' : ( $must ? 'setup' : 'full' ) ) );
 		self::go( 'alina' === $a->role ? 'studio' : '' );
 	}
 	private static function act_code( object $a ): void {
